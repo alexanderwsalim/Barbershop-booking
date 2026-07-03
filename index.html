@@ -14,52 +14,45 @@
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
   :root {
-    --bg-primary: #ffffff;
-    --bg-secondary: #f5f5f4;
-    --bg-tertiary: #eeede9;
-    --bg-success: #eaf3de;
-    --bg-danger: #fcebeb;
-    --text-primary: #1a1a18;
-    --text-secondary: #6b6b67;
-    --text-tertiary: #9b9b96;
-    --text-success: #3b6d11;
-    --text-danger: #a32d2d;
-    --border-light: rgba(0,0,0,0.10);
-    --border-mid: rgba(0,0,0,0.18);
-    --border-strong: rgba(0,0,0,0.28);
-    --border-success: #c0dd97;
-    --border-danger: #f09595;
+    --bg-primary: #1a1917;
+    --bg-secondary: #221f1c;
+    --bg-tertiary: #0f0e0d;
+    --bg-success: #1c2f10;
+    --bg-danger: #3a1414;
+    --text-primary: #f2ede2;
+    --text-secondary: #b3ab9c;
+    --text-tertiary: #7d766a;
+    --text-success: #9ecb5e;
+    --text-danger: #ea8a8a;
+    --border-light: rgba(255,255,255,0.08);
+    --border-mid: rgba(255,255,255,0.14);
+    --border-strong: rgba(201,162,39,0.35);
+    --border-success: #3b6d11;
+    --border-danger: #7a2a2a;
     --radius-md: 8px;
     --radius-lg: 12px;
     --radius-xl: 16px;
     --font: 'Segoe UI', system-ui, -apple-system, sans-serif;
     --barber-a: #c9a227;
     --barber-b: #b5482f;
-    --shop-dark: #161513;
+    --barber-c: #4f8a6d;
+    --barber-d: #6d7bd6;
+    --shop-dark: #0c0b0a;
     --shop-accent: #c9a227;
   }
 
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg-primary: #1c1c1a;
-      --bg-secondary: #252523;
-      --bg-tertiary: #2e2e2b;
-      --bg-success: #173404;
-      --bg-danger: #501313;
-      --text-primary: #f0efea;
-      --text-secondary: #a8a8a2;
-      --text-tertiary: #6b6b67;
-      --text-success: #97c459;
-      --text-danger: #f09595;
-      --border-light: rgba(255,255,255,0.08);
-      --border-mid: rgba(255,255,255,0.14);
-      --border-strong: rgba(255,255,255,0.22);
-      --border-success: #3b6d11;
-      --border-danger: #791f1f;
-    }
+  /* Carbon-fiber weave, used on the page background */
+  html, body {
+    min-height: 100vh;
+    font-family: var(--font);
+    color: var(--text-primary);
+    background-color: #0b0a09;
+    background-image:
+      repeating-linear-gradient(45deg, rgba(255,255,255,0.035) 0px, rgba(255,255,255,0.035) 1px, transparent 1px, transparent 5px),
+      repeating-linear-gradient(-45deg, rgba(255,255,255,0.035) 0px, rgba(255,255,255,0.035) 1px, transparent 1px, transparent 5px),
+      repeating-linear-gradient(45deg, rgba(0,0,0,0.5) 0px, rgba(0,0,0,0.5) 5px, rgba(20,19,17,0.5) 5px, rgba(20,19,17,0.5) 10px);
+    background-size: 10px 10px, 10px 10px, 20px 20px;
   }
-
-  html, body { min-height: 100vh; background: var(--bg-tertiary); font-family: var(--font); color: var(--text-primary); }
   .site-wrap { max-width: 960px; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
 
   /* Nav */
@@ -107,15 +100,12 @@
     transition: all 0.15s; display: flex; align-items: center; gap: 10px;
   }
   .barber-card:hover { border-color: var(--border-strong); background: var(--bg-secondary); }
-  .barber-card.selected-a { border: 2px solid var(--barber-a); background: color-mix(in srgb, var(--barber-a) 8%, var(--bg-primary)); }
-  .barber-card.selected-b { border: 2px solid var(--barber-b); background: color-mix(in srgb, var(--barber-b) 8%, var(--bg-primary)); }
+  .barber-card.selected { border-width: 2px; }
   .barber-avatar {
     width: 36px; height: 36px; border-radius: 50%;
     display: flex; align-items: center; justify-content: center;
     font-size: 15px; font-weight: 700; color: #fff; flex-shrink: 0;
   }
-  .barber-avatar-a { background: var(--barber-a); }
-  .barber-avatar-b { background: var(--barber-b); }
   .barber-card-name { font-size: 14px; font-weight: 600; }
   .barber-card-sub { font-size: 12px; color: var(--text-tertiary); margin-top: 1px; }
 
@@ -212,8 +202,7 @@
   /* Tags */
   .tag { display: inline-block; font-size: 10px; font-weight: 600; padding: 2px 7px; border-radius: 4px; letter-spacing: 0.04em; text-transform: uppercase; }
   .tag-subject { background: var(--bg-tertiary); color: var(--text-secondary); }
-  .tag-barber-a { background: color-mix(in srgb, var(--barber-a) 15%, var(--bg-primary)); color: var(--barber-a); }
-  .tag-barber-b { background: color-mix(in srgb, var(--barber-b) 15%, var(--bg-primary)); color: var(--barber-b); }
+  .tag-barber { font-weight: 700; }
 
   /* Admin */
   .admin-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
@@ -427,6 +416,10 @@
             <div class="landing-sub">Every appointment includes a 5-minute buffer between clients, so your barber is never rushed.</div>
           </div>
           <div class="services-grid" id="landing-services-grid"></div>
+          <div style="text-align:center;margin-top:14px">
+            <span class="other-services-toggle" id="landing-services-toggle" onclick="toggleLandingMore()">+ See all services</span>
+          </div>
+          <div class="services-grid hidden" id="landing-services-more" style="margin-top:12px"></div>
         </div>
 
         <div class="landing-section">
@@ -622,6 +615,33 @@
                 <i class="ti ti-logout"></i> Log out
               </button>
             </div>
+
+            <div class="panel" style="margin-top:1rem">
+              <div class="panel-title">Team</div>
+              <div id="admin-team-list" style="display:flex;flex-direction:column;gap:6px;margin-bottom:12px"></div>
+              <div id="add-barber-form" class="hidden">
+                <div class="form-row">
+                  <label class="form-label">Barber's name</label>
+                  <input class="form-input" id="new-barber-name" type="text" placeholder="e.g. Karim Fares">
+                </div>
+                <div class="form-row">
+                  <label class="form-label">Username</label>
+                  <input class="form-input" id="new-barber-username" type="text" placeholder="e.g. karim fares">
+                </div>
+                <div class="form-row">
+                  <label class="form-label">Password</label>
+                  <input class="form-input" id="new-barber-password" type="password" placeholder="Choose a password">
+                </div>
+                <div class="form-error" id="add-barber-error"></div>
+                <div class="btn-row">
+                  <button class="btn" onclick="toggleAddBarberForm(false)">Cancel</button>
+                  <button class="btn btn-primary" onclick="addBarber()">Add barber</button>
+                </div>
+              </div>
+              <button class="btn btn-primary" id="add-barber-btn" onclick="toggleAddBarberForm(true)">
+                <i class="ti ti-plus"></i> Add a barber
+              </button>
+            </div>
           </div>
         </div>
       </div>
@@ -636,17 +656,20 @@
    (Get it from: Firebase Console → Project Settings → Your Apps)
    ================================================================ */
 const FIREBASE_CONFIG = {
-  apiKey: "AIzaSyDvPv6HQas9-NeUl5lnS__10ONCh1VMAzY",
-  authDomain: "barber-shop-6275c.firebaseapp.com",
-  projectId: "barber-shop-6275c",
-  storageBucket: "barber-shop-6275c.firebasestorage.app",
-  messagingSenderId: "1055642221549",
-  appId: "1:1055642221549:web:6a500e17768405960085e4",
-  measurementId: "G-Q38PVDF4G1"
+  apiKey:            "AIzaSyDN5qUjD-LTaiRd9oKH6RZdkbb5-MsQjvI",
+  authDomain:        "bookingatc-d3789.firebaseapp.com",
+  projectId:         "bookingatc-d3789",
+  storageBucket:     "bookingatc-d3789.firebasestorage.app",
+  messagingSenderId: "485117824396",
+  appId:             "1:485117824396:web:7c1ee03c57f1a222ba9aa9"
 };
 /* ================================================================ */
 
 /* Working hours: opening slot start-times, 30-min steps, 09:00 to 19:00 */
+/* Cycling color palette so any number of barbers each get a distinct tag color */
+const BARBER_COLORS = ['#c9a227','#b5482f','#4f8a6d','#6d7bd6','#c9527c','#4fa8c9','#c97f4f'];
+function barberColor(i) { return BARBER_COLORS[i % BARBER_COLORS.length]; }
+
 const HOURS = (() => {
   const out = [];
   for (let m = 9*60; m <= 19*60; m += 30) {
@@ -701,7 +724,8 @@ let state = {
   loggedInBarberId:   null,
   adminSelectedDate:  null,
   adminDayDraft:      {},
-  showOtherServices:  false
+  showOtherServices:  false,
+  showLandingMore:    false
 };
 
 /* ---- FIRESTORE WRITE HELPERS ----
@@ -819,23 +843,59 @@ async function updateBarberFieldSafely(field, value) {
   }
 }
 
+/* Add a new barber. Only reachable from inside the logged-in admin panel,
+   which is itself hidden from the public (no nav link — see initAdminAccess). */
+async function addBarberSafely(newBarber) {
+  try {
+    await db.runTransaction(async (transaction) => {
+      const snap = await transaction.get(APP_DOC);
+      const data = snap.exists ? snap.data() : {};
+      const barbers = Array.isArray(data.barbers) ? [...data.barbers] : [...state.barbers];
+
+      const usernameTaken = barbers.some(b => (b.username||'').toLowerCase() === newBarber.username.toLowerCase());
+      if (usernameTaken) throw new Error('That username is already taken.');
+
+      barbers.push(newBarber);
+      transaction.set(APP_DOC, { barbers }, { merge: true });
+      state.barbers = barbers;
+    });
+    return true;
+  } catch(e) {
+    console.error('Add barber failed:', e);
+    throw e;
+  }
+}
+
+
 /* ---- RE-RENDER everything after a remote update ---- */
+function serviceCardHtml(s) {
+  return `<div class="service-card">
+    <div class="service-card-icon">${s.icon}</div>
+    <div class="service-card-name">${s.name}</div>
+    <div class="service-card-meta">${s.duration} min</div>
+  </div>`;
+}
 function renderLanding() {
   const svcGrid = document.getElementById('landing-services-grid');
   if (svcGrid) {
-    svcGrid.innerHTML = SERVICES.map(s => `<div class="service-card">
-      <div class="service-card-icon">${s.icon}</div>
-      <div class="service-card-name">${s.name}</div>
-      <div class="service-card-meta">${s.duration} min</div>
-    </div>`).join('');
+    svcGrid.innerHTML = SERVICES.filter(s=>s.group==='main').map(serviceCardHtml).join('');
+  }
+  const svcMore = document.getElementById('landing-services-more');
+  if (svcMore) {
+    svcMore.innerHTML = SERVICES.filter(s=>s.group==='other').map(serviceCardHtml).join('');
+    svcMore.classList.toggle('hidden', !state.showLandingMore);
+  }
+  const svcToggle = document.getElementById('landing-services-toggle');
+  if (svcToggle) {
+    svcToggle.textContent = state.showLandingMore ? '– Show less' : '+ See all services';
   }
   const teamGrid = document.getElementById('landing-team-grid');
   if (teamGrid) {
     teamGrid.innerHTML = state.barbers.map((t,i) => {
       const letter = t.name.charAt(0).toUpperCase();
-      const colorClass = i===0 ? 'barber-avatar-a' : 'barber-avatar-b';
+      const color = barberColor(i);
       return `<div class="team-card">
-        <div class="team-avatar-lg ${colorClass}">${letter}</div>
+        <div class="team-avatar-lg" style="background:${color}">${letter}</div>
         <div>
           <div class="team-name">${t.name}</div>
           <div class="team-role">Barber</div>
@@ -843,6 +903,10 @@ function renderLanding() {
       </div>`;
     }).join('');
   }
+}
+function toggleLandingMore() {
+  state.showLandingMore = !state.showLandingMore;
+  renderLanding();
 }
 
 function reRenderAll() {
@@ -858,6 +922,7 @@ function reRenderAll() {
   if (state.loggedInBarberId) {
     renderAdminCalendar();
     renderAdminBookings();
+    renderAdminTeamList();
     if (state.adminSelectedDate) renderAdminToggles();
   }
 }
@@ -959,16 +1024,16 @@ function getSlotStatus(tid, dk, slot, duration, phone) {
   return 'available';
 }
 
-/* ---- TUTOR CARDS ---- */
+/* ---- BARBER CARDS ---- */
 function renderBarberCards() {
   const container = document.getElementById('barber-cards');
   container.innerHTML = state.barbers.map((t,i) => {
     const letter = t.name.charAt(0).toUpperCase();
-    const colorClass = i===0 ? 'barber-avatar-a' : 'barber-avatar-b';
-    const selectedClass = state.selectedBarberId===t.id ? (i===0?'selected-a':'selected-b') : '';
+    const color = barberColor(i);
+    const selected = state.selectedBarberId===t.id;
     const bookingCount = countUpcomingSlots(t.id);
-    return `<div class="barber-card ${selectedClass}" onclick="selectBarber('${t.id}')">
-      <div class="barber-avatar ${colorClass}">${letter}</div>
+    return `<div class="barber-card${selected?' selected':''}" style="${selected?`border-color:${color};background:color-mix(in srgb, ${color} 10%, var(--bg-primary));`:''}" onclick="selectBarber('${t.id}')">
+      <div class="barber-avatar" style="background:${color}">${letter}</div>
       <div>
         <div class="barber-card-name">${t.name}</div>
         <div class="barber-card-sub">${bookingCount} slot${bookingCount!==1?'s':''} available</div>
@@ -1115,7 +1180,7 @@ function selectSlot(slot) {
   document.getElementById('booking-summary').innerHTML =
     `${svc.icon} <strong>${svc.name}</strong> (${svc.duration} min)<br>
      📅 ${fmtDate(state.selectedDate)} &nbsp;·&nbsp; ${slot} – ${slotEndTime(slot,svc.duration)}<br>
-     <span style="margin-top:4px;display:inline-block"><span class="tag ${tidx===0?'tag-barber-a':'tag-barber-b'}">${t.name}</span></span>`;
+     <span style="margin-top:4px;display:inline-block"><span class="tag tag-barber" style="background:${barberColor(tidx)}22;color:${barberColor(tidx)}">${t.name}</span></span>`;
   document.getElementById('booking-form').classList.remove('hidden');
   document.getElementById('success-card').classList.add('hidden');
   document.getElementById('cancelled-card').classList.add('hidden');
@@ -1155,7 +1220,7 @@ async function confirmBooking() {
   const t=getBarber(tid);
   const tidx=state.barbers.findIndex(x=>x.id===tid);
   document.getElementById('success-detail').innerHTML =
-    `<span class="tag tag-subject">${svc.icon} ${svc.name}</span> &nbsp;<span class="tag ${tidx===0?'tag-barber-a':'tag-barber-b'}">${t.name}</span><br><br>
+    `<span class="tag tag-subject">${svc.icon} ${svc.name}</span> &nbsp;<span class="tag tag-barber" style="background:${barberColor(tidx)}22;color:${barberColor(tidx)}">${t.name}</span><br><br>
      <strong>${name}</strong><br>${fmtDate(dk)} · ${slot}–${slotEndTime(slot,svc.duration)}<br>We'll be in touch at ${phone}.`;
   document.getElementById('booking-form').classList.add('hidden');
   document.getElementById('success-card').classList.remove('hidden');
@@ -1195,7 +1260,7 @@ function lookupBookings() {
       <div class="cancel-item-info">
         <div class="cancel-item-main">
           <span class="tag tag-subject">${b.service||'Appointment'}</span>
-          <span class="tag ${tidx===0?'tag-barber-a':'tag-barber-b'}">${t?t.name:b.barberId}</span>
+          <span class="tag tag-barber" style="background:${barberColor(tidx)}22;color:${barberColor(tidx)}">${t?t.name:b.barberId}</span>
           ${b.name}
         </div>
         <div class="cancel-item-meta">${fmtDateShort(b.date)} · ${b.slot}–${slotEndTime(b.slot,b.duration)}</div>
@@ -1354,7 +1419,7 @@ function showAdminPanel() {
   document.getElementById('admin-panel').classList.remove('hidden');
   const t=getBarber(state.loggedInBarberId);
   const tidx=state.barbers.findIndex(x=>x.id===state.loggedInBarberId);
-  const color=tidx===0?'var(--barber-a)':'var(--barber-b)';
+  const color=barberColor(tidx);
   document.getElementById('admin-who-bar').innerHTML=
     `<div class="admin-who-dot" style="background:${color}"></div>
      <span>Logged in as <strong>${t.name}</strong></span>`;
@@ -1362,6 +1427,60 @@ function showAdminPanel() {
   document.getElementById('admin-username-input').value=t.username||'';
   renderAdminCalendar();
   renderAdminBookings();
+  renderAdminTeamList();
+}
+
+/* ---- TEAM MANAGEMENT (unlimited barbers) ---- */
+function renderAdminTeamList() {
+  const el = document.getElementById('admin-team-list');
+  if (!el) return;
+  el.innerHTML = state.barbers.map((b,i) => {
+    const color = barberColor(i);
+    const isYou = b.id === state.loggedInBarberId;
+    return `<div style="display:flex;align-items:center;gap:8px;padding:6px 0">
+      <div style="width:26px;height:26px;border-radius:50%;background:${color};display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;flex-shrink:0">${b.name.charAt(0).toUpperCase()}</div>
+      <span style="font-size:13px">${b.name}${isYou?' <span style="color:var(--text-tertiary);font-size:11px">(you)</span>':''}</span>
+    </div>`;
+  }).join('');
+}
+
+function toggleAddBarberForm(show) {
+  document.getElementById('add-barber-form').classList.toggle('hidden', !show);
+  document.getElementById('add-barber-btn').classList.toggle('hidden', show);
+  document.getElementById('add-barber-error').style.display='none';
+  if (show) {
+    document.getElementById('new-barber-name').value='';
+    document.getElementById('new-barber-username').value='';
+    document.getElementById('new-barber-password').value='';
+  }
+}
+
+async function addBarber() {
+  const name = document.getElementById('new-barber-name').value.trim();
+  const username = document.getElementById('new-barber-username').value.trim().toLowerCase();
+  const password = document.getElementById('new-barber-password').value.trim();
+  const err = document.getElementById('add-barber-error');
+
+  if (!name || !username || !password) {
+    err.textContent = 'Please fill in name, username, and password.';
+    err.style.display='block'; return;
+  }
+  if (password.length < 6) {
+    err.textContent = 'Password should be at least 6 characters.';
+    err.style.display='block'; return;
+  }
+
+  const newBarber = { id: 'b_'+Date.now(), name, username, pin: password };
+  try {
+    await addBarberSafely(newBarber);
+    toggleAddBarberForm(false);
+    renderAdminTeamList();
+    renderBarberCards();
+    renderLanding();
+  } catch(e) {
+    err.textContent = e.message || 'Could not add barber. Please try again.';
+    err.style.display='block';
+  }
 }
 
 function adminLogout() {
